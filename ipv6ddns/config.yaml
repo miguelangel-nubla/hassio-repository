@@ -1,5 +1,5 @@
 name: ipv6ddns
-version: 0.32.4
+version: 0.33.0
 slug: ipv6ddns
 description: 'DNS names for every device on your network, on the LAN and on the internet,
   wherever its addresses move: at your DNS provider, at your router, or answered by
