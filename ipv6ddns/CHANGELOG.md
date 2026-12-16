@@ -1,43 +1,21 @@
-## Changelog
+### Features
 
-* bedab30 allow: a task's addresses, and a listener's clients by server. Any allow takes `task: <name>`, the addresses the task takes at each query, of its hosts and its sources, which follow publishes on a channel of its own; a task with none admits no one, as after a start, and a task an allow names needs no names. A listener's allow can be written by server, `dns`, `web` and `homeassistant`, one for each server that uses it and for no other, so DNS over HTTPS can answer a network the report doesn't; a resolver's own allow and `dns` are one or the other. --check says when an allow names a task there is not, and the task meant has no second problem for it
-* 24d202f chore: use account-wide funding links
-* e300193 push: a script puts a source's addresses whole at /push/<source>, with an HTTP PUT whose body has them one per line: Bearer or basic, never the URL; ?family= replaces one family alone; a line that is no address refuses the whole and changes nothing; DELETE takes them away; the answer is JSON. sources.md says how, with curl
-* f62b67a push: a source tells when it was last sent anything, kept in its file, as last_success in the report, /status.json and the metric; one with a lifetime that has had nothing sent within it fails, as of a script or a router that stopped, and says so in the log once; never sent waits, and without a lifetime it never lapses
-* 0af9b2c sources: command is gone: ipv6ddns runs no program, with its rights and its secrets. A configuration with one is refused, and told to make it a push source and put what the script prints at /push/<source>; the migration page says how, from cron, and the example configuration has a script's push source where its command was
-* dc65a58 --starter: where --config has no file yet, ipv6ddns writes the starting configuration there, readable by its owner alone and never over a file, and starts with it. Home Assistant's app does that by its entry point, and its run.sh, the image's last shell script, is gone
-* 2db6f1f privilege: on Linux ipv6ddns starts as root, reads its configuration, its secrets and each identity_file, makes its state folder its user's, and gives root up for good before any socket: it runs as 65532, or --user, with CAP_NET_RAW, and CAP_NET_BIND_SERVICE for a port the kernel keeps from users, an emptied bounding set and no new privileges. Started without root, or without what it keeps, it doesn't start, and says why. The state folder is state, beside the configuration, which the files of before move into; one that holds the configuration is refused, and what is in it becomes the user's by its open file, never through a link nor a file of two names. A certificate given is read again as the user, and says so when it can't be. The live test starts the program as root and reads what it became
-* 5129dcf image: FROM scratch, the static binary and the certificates the system trusts, and nothing else: no shell, no curl, no package manager, and no USER, as ipv6ddns gives root up itself. --health asks the web server for a container's health check, which has no curl. The app's image is the same with its starting configuration. The Compose example drops every capability but the six it starts with, and runs read-only and without new privileges; the app reads Home Assistant's certificates as its user
-* e6fca91 privilege: root without CAP_DAC_OVERRIDE, as the unit and the hardened container start it, starts again: the state folder is looked at by a handle that reads nothing, and read only to be made the user's. A state_dir becomes the user's only when it is private or empty, never a folder of the system; one that holds a file root reads at the start, the configuration, a ${file:} or an identity_file, is refused; what can't be made the user's, or is mounted in it, is left and said. Root is checked for before anything is moved; a user given by name keeps its groups, as ssl-cert; the migration moves an ACME certificate's files and not its folder; --health reads the status line whole. The live test starts it twice with the service's capabilities alone
-* cc4ecbd packages: the service starts as root and gives root up for the user ipv6ddns, which each package makes, by systemd-sysusers or useradd and on Alpine by adduser, before the service starts or restarts; systemd's bounding set has what giving up needs beside the two it keeps, and OpenRC's state folder is the user's. NixOS makes the same user. The package test and NixOS's check the process's user, its capabilities and its state folder, after an upgrade too, which starts it again
-* 5ff9f04 nix: the crates' hash, of Cargo.lock without command's crates and with the privilege drop's
-* f1edc0a fmt: the live tests
-* ba537f0 privilege: a folder of the state folder becomes the user's after what is in it: root without CAP_DAC_OVERRIDE can't look into a folder of mode 700 that is its user's already, and left all that was in it root's, which the user then can't read. The live test starts it hardened on a private state folder of before, with a folder in a folder
-* e99d50b Merge dev into least-privilege: allow by task and by server, deprecated addresses, the report's folding and links; the crates' hash for Nix of the merged Cargo.lock
-* 17b5d45 feat: announce a listener's encrypted DNS in router advertisements (DNR)
-* 308a3ed feat: discovery.remember keeps the hosts found in discovery.json of the state folder, so that a restart finds them again at once: each address and name for what is left of its lifetime, by the clock of the wall; an address of an IPv6 network waits until the network is known again, so a prefix that changed while it was stopped is never published; written every five minutes and at the stop, off by default
-* 42fe11b feat: a zone's remove_orphans keeps the names it wrote addresses for in published-<zone>.json of the state folder, and a start removes the records of those that nothing has once the discovery's lifetime has passed without a host having them again; the report shows each, and when it goes; an update asked for leaves them to their time; off by default, and not for a zone another instance keeps too
-* d14ec62 feat: an http, dns or homeassistant source with remember keeps what it told in source-<name>.json of the state folder, written when the addresses change, so that a start has them at once: a first run that fails keeps them, as one does while ipv6ddns runs, and a source of Home Assistant's gives them until Home Assistant sends the state again; off by default
-* acb3521 schema: its address is ipv6ddns.com's, where the site serves it; the old one on GitHub keeps working, as the file stays where it was
-* 3e666b8 fix: the advertisements of the encrypted DNS are withdrawn however the discovery stops
-* 1f3f927 feat: a guard of the network, with alarms sent to Apprise, a webhook and Home Assistant
-* a198897 Merge state into dev: the discovery's table, the names a zone wrote and the sources' last addresses kept across a restart, each opt-in (discovery.remember, a zone's remove_orphans, a source's remember); the table's task keeps the guard beside the file, and the guard sees what the file gives back only as the table does
-* 392165f nix: the crates' hash, of Cargo.lock with the state branch's
-* 3c5534a Merge branch 'dev' into site
-* 87bb94c fix: remove_orphans leaves a name another zone of this ipv6ddns has now: a task moved to a zone of the same domain kept its records, and lost them an hour after the start
-* 9a81834 fix: discovery.json keeps the addresses that wait for their network, which a write before the network was known lost; a clock behind the file, as before its time is synchronized, reads it as written at the start, and stretches no name's lifetime
-* 3020751 fix: a source's name with / or \ is refused: it names its file in the state folder, which could never be written
-* 28a83cf fix: DNR tells a protocol at the IPv6 addresses only when it is served over IPv6 there, unless the addresses are written; an announce of IPv4 entries alone needs its interfaces too, as nothing else says where; a withdrawal comes before what is told in the same advertisement
-* 6c69525 fix: a flood of made-up routers or servers makes room among the alarms from its own kind, and never ends an alarm of another that goes on, whose end was sent; alerts.quiet is 10 minutes or more, as an address that goes back and forth is said once in 10 minutes
-* d89a22c fix: the folders above a new state folder are made as the system makes folders, not closed to others, which kept the user ipv6ddns runs as from the state folder; the files of before 0.35 are moved by their names, and blocklists.txt or homeassistant.state.bak stay the user's
-* 2474eca review: what came after bedab30, the privilege drop, the guard, the state kept, DNR and push: what was fixed, what is fine, and what is left open
-* dd86ac5 fix: a start that can't give root up moves nothing of before 0.35: the capabilities it needs, the user's groups and where the state folder is, of the nearest folder that is when it isn't made yet, are checked before the files beside the configuration move into state
-* a0cbdc3 fix: the router advertisements of the encrypted DNS carry the flags of DHCPv6, M and O, that a router of the link said last, and the first waits up to 4 seconds for them: a host takes them of the last advertisement it heard, as Linux and NetworkManager do, and ours turned its DHCPv6 off
-* 7c65cd6 0.35.0, with the crates' hash for Nix
-* b656442 ci: the ESPHome live test starts ipv6ddns with sudo, as it gives root up at its start, and reads and removes with it what became its user's
-* 771fa42 fix: the lints of the systems without router advertisements: the advertiser is the report's types alone there, and the start of the discovery takes as many arguments as elsewhere
-* 95222b0 fmt: the test of a source's name
-* 4a0ed17 ci: the ESPHome live test expects the guard's entities beside the device's own
-* 3f2a81d fix: the state folder's builder is mutable on Unix alone, where it has its mode
-* 8fc8a73 fix: a frame of another host is passed over, as one of a VLAN that no interface here is of: Linux takes its tag off and still gives it to the interface it came by, and the guard took a DHCP server of another VLAN for a rogue one of the link
-* 8d94d25 Merge branch 'dev'
+- **config:** Name and select hosts by their services and TXT records (#60) ([27d1f69](https://github.com/miguelangel-nubla/ipv6ddns/commit/27d1f698a9558a1b2189c4e4fd35da7fcd19ca8c))
+
+### Fixes
+
+- **plugins:** Expect the colon in the SSH connection error ([42367c3](https://github.com/miguelangel-nubla/ipv6ddns/commit/42367c377d617b7397fceb10b2beb1ab6d9cf8aa))
+- **discovery:** Turn the names devices claim into labels, not drop them (#48) ([c2bbbf2](https://github.com/miguelangel-nubla/ipv6ddns/commit/c2bbbf28bcdf933f1fdb159701ecccf6e4d17b9b))
+
+### Packaging
+
+- **nix:** Read the crates from Cargo.lock, no hash to keep ([6ec59c2](https://github.com/miguelangel-nubla/ipv6ddns/commit/6ec59c2b25e48ddc63fa21e4729516badba95ea4))
+
+### Dependencies
+
+- **deps:** Bump the aws group across 1 directory with 2 updates (#43) ([fff1107](https://github.com/miguelangel-nubla/ipv6ddns/commit/fff110757c30a7b52e655f344b20df54e9948a78))
+- **deps:** Bump russh to 0.66.1, jsonschema to 0.65.0, rcgen to 0.14.12 (#50) ([059d9e8](https://github.com/miguelangel-nubla/ipv6ddns/commit/059d9e8542fe4df7dc5d3c7c49eb6a8f7acff84f))
+- **deps:** Bump rustls to 0.23.49 and instant-acme to 0.8.6 (#49) ([c062a73](https://github.com/miguelangel-nubla/ipv6ddns/commit/c062a73428d018757566eb53ab3aa3d62b763ebc))
+- **deps:** Bump if-addrs from 0.15.0 to 0.16.0 (#55) ([8a66c57](https://github.com/miguelangel-nubla/ipv6ddns/commit/8a66c57812ce93f1de35a7fee523dd2b18a840e0))
+- **deps:** Bump the cargo group across 1 directory with 4 updates (#58) ([7fcc20f](https://github.com/miguelangel-nubla/ipv6ddns/commit/7fcc20fbb7382b803b4b5a429d4c86f4265e465a))
+- **deps:** Bump serde-saphyr from 2.2.0 to 3.0.0 (#56) ([84bf4f3](https://github.com/miguelangel-nubla/ipv6ddns/commit/84bf4f3ae4355ef4331084dfee7046a75d626918))
